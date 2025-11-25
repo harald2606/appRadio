@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<meta name="theme-color" content="#F0F0F0"/>
+	<meta charset="UTF-8"/>
+	<link rel="apple-touch-icon" href="img/yoda192.png">
+	<link rel="manifest" href="manifest.json">
+	<link href="css/style.css" rel="stylesheet">
+	<link href="css/about.css" rel="stylesheet">
+	<link href="css/sidebar.css" rel="stylesheet">
+	<link href="css/settings.css" rel="stylesheet">
+	<link href="css/toast.css" rel="stylesheet">
+	<link href="css/cookies.css" rel="stylesheet">
+	<!-- jquery script -->
+	<script src="jquery/js/jquery-3.4.1.min.js"></script>
+	<script>window.$ = window.jQuery;</script>
+	<script src="js/cookies.js"></script>
+	<script src="js/events.js"></script>
+	<script src="js/preferences.js"></script>
+	<script src="js/app.js"></script>
+	<script src="js/nls.js"></script>
+	<script src="js/toast.js"></script>
+	<script src="js/register-sw.js"></script>
+</head>
+<body class="background">
+	<audio id="Posada" autoplay loop>
+		<source src="audio/SantanaPosada.mp3" type="audio/mpeg">
+	</audio>
+	<div id="Header" class="header">
+		<img id="Drawer" class="drawer" src="img/drawer.png"
+			onclick="openSidebar()"></img>
+			<img id="Logo" class="logo"
+			src="img/yoda.png"></img>
+		<div class="title">Radio Player</div>
+	</div>
+	<div style="height: 84px"></div>
+	<table class="table-main">
+		<tr>
+			<td class="td-main">
+				<img src="img/swr1-100.png"></img>
+			</td>	
+			<td id="SWR1-Start" class="td-main">
+				<img id="Start1" src="img/start100.png" onclick="playSWR(1)"></img>
+			</td>	
+			<td id="SWR1-Forward" class="td-main">
+				<img id="Forward1" src="img/forward100.png" onclick="forwardSWR(1)"></img>
+			</td>	
+		<tr>		
+		<tr>
+			<td class="td-main">
+				<img src="img/swr3-100.png"></img>
+			</td>	
+			<td id="SWR3-Start" class="td-main">
+				<img id="Start3" src="img/start100.png" onclick="playSWR(3)"></img>
+			</td>	
+			<td id="SWR3-Forward" class="td-main">
+				<img id="Forward3" src="img/forward100.png" onclick="forwardSWR(3)"></img>
+			</td>	
+		<tr>		
+	</table>
+	<div style="height: 32px"></div>
+	<div id="WaveContainer" class="wave-container">
+		<div id="Sound-static" class="wave2s">
+			<img class="sound" src="img/sound-static.gif"></img>
+		</div>
+		<div id="Sound-animated" class="wave2a">
+			<img class="sound" src="img/sound-animated.gif"></img>
+		</div>
+	</div>
+
+	<audio class="audio" src="https://liveradio.swr.de/sw282p3/swr1bw" type="audio/mpeg" id="Live1">
+	</audio>
+	<audio class="audio" src="https://liveradio.swr.de/sw282p3/swr3" type="audio/mpeg" id="Live3">
+	</audio>
+	<div style="height: 64px"></div>
+	<table id="Sidebar" class="sidebar">
+		<tr>
+			<td>
+				<div class="closebtn" onclick="closeSidebar()">&times;</div>
+			</td>	
+		<tr>		
+		<tr>
+			<td>
+				<img class="sidebar-img" src="img/yoda.png"></img>
+			</td>	
+			<td>
+				<div id="about" class="sidebar-text" onclick="openAbout()"></div>
+			</td>	
+		<tr>		
+		<tr>
+			<td>
+				<img class="sidebar-img" src="img/settings.png"></img>
+			</td>	
+			<td>
+				<div id="settings" class="sidebar-text" onclick="openSettings()"></div>
+			</td>	
+		<tr>		
+		<tr>
+			<td>
+				<img class="sidebar-img" src="img/help.png"></img>
+			</td>	
+			<td>
+				<div id="help" class="sidebar-text" onclick="showHelp()"></div>
+			</td>	
+		<tr>		
+		<tr>
+			<td>
+				<img class="sidebar-img" src="img/exit.png"></img>
+			</td>	
+			<td>
+				<div id="exit" class="sidebar-text" onclick="showExit()"></div>
+			</td>	
+		<tr>		
+	</table>
+	<div id="Settings" class="settings">
+		<div class="settingsheader">
+			<div id="settingsheader"></div>
+			<div class="closebtn" onclick="closeSettings()">&times;</div>
+		</div>
+		<div style="height: 24px"></div>
+		<div id="language" class="languagecaption"></div>
+		<div class=languagegroup>
+			<label id="label_en" class="container box1">en
+				<input type="radio" name="country" id="en" value="en">
+				<span class="checkmark"></span>
+			</label>
+			<div class="box2"></div>
+			<label id="label_de" class="container box3">de
+				<input type="radio" name="country" id="de" value="de">
+				<span class="checkmark"></span>
+			</label>
+			<div class="box4"></div>
+			<label id="label_it" class="container box5">it
+				<input type="radio" name="country" id="it" value="it">
+				<span class="checkmark"></span>
+			</label>
+		</div>
+		<div style="height: 32px"></div>
+		<div id="messages" class="toastcaption"></div>
+		<div class=toastgroup>
+			<label class="switch">
+				<input type="checkbox" id="Toasts">
+				<span class="swiper round"></span>
+			</label>
+		</div>
+		<div style="height: 32px"></div>
+		<div id="sound" class="soundcaption"></div>
+		<div class="soundgroup">
+			<label class="switch"  onclick="playSound('true', 'true')">
+				<input type="checkbox" id="Sound">
+				<span class="swiper round"></span>
+			</label>
+		</div>
+		<div style="height: 12px"></div>
+		<table class="buttongroup">
+			<tr>
+				<td class="nobutton">
+				</td>	
+				<td>
+					<button id="cancel" class="buttons"
+						onclick="closeSettings()"></button>
+				</td>	
+				<td>
+					<button id="apply" class="buttons"
+						onclick="storeSettings()"></button>
+				<td>
+				<td class="nobutton">
+				</td>	
+			<tr>		
+		</table>
+	</div>
+	<div id="About" class="about" onclick="closeAbout()">
+		<div class="closebtn">&times;</div>
+		<img src="img/yoda.png">
+		<div style="height: 32px"></div>
+		<p id="about1"></p>
+		<p id="about2"></p>
+		<p id="about3"></p>
+	</div>
+	<div id="Cookies" class="cookies" onclick="closeCookies()">
+		<div class="cookiesheader">Warning</div>
+		<div class="closebtn">&times;</div>
+		<div style="height: 24px"></div>
+		<img src="img/yoda.png">
+		<div style="height: 8px"></div>
+		<p>Please enable Cookies to continue</p>
+	</div>
+	<div id="Playlist"></div>
+</body>
+</html>

@@ -1,0 +1,32 @@
+.ovllogo {
+  z-index: 1;	
+  position: absolute;
+  top: 4%;
+}
+
+.ovltext {
+  z-index: 1;	
+  position: absolute;
+  left: 50%;
+  width: 300px;
+  margin-left: -150px;
+  color: #d0d0d0;
+  font-family: Verdana; 
+  font-size: 26px;
+  font-weight: 400;
+  text-align: center;
+}
+
+.zoompane {
+	margin-top: -8px;
+	border: 5px solid #c0c0c0;
+	touch-action: pinch-zoom;
+}
+
+.zoompane video {
+	z-index: -1;	
+    vertical-align: top !important;
+	height: 100% !important;
+	width: 100% !important;
+	object-fit: fill;
+}
